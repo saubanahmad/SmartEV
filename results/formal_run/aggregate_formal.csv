@@ -1,0 +1,3 @@
+arm,n_cases,accuracy_pct,correct_count,feasibility_applicable,feasible_count,feasibility_pct,error_count,mean_latency_s,mean_judge_score,hallucination_count,hallucination_rate_pct
+multi_agent,15,33.3,5,5,4,80.0,10,21.92,3.2,1,6.7
+single_agent,15,66.7,10,6,4,66.7,5,8.2,4.27,1,6.7

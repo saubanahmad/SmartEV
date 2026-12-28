@@ -1,0 +1,7 @@
+category,arm,correct,total,accuracy_pct
+standard,multi_agent,5,5,100.0
+standard,single_agent,2,5,40.0
+boundary,multi_agent,3,5,60.0
+boundary,single_agent,4,5,80.0
+adversarial,multi_agent,0,5,0.0
+adversarial,single_agent,4,5,80.0

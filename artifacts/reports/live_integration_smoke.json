@@ -1,0 +1,1685 @@
+{
+  "snapshot": {
+    "district_name": "Synthetic Gulberg-Model District (Fictional Lahore-Inspired)",
+    "is_synthetic": true,
+    "traffic_profile": "free_flow",
+    "preference": "balanced",
+    "max_wait_min": 20.0,
+    "selected_ev": {
+      "ev_id": "ev-lahore-1",
+      "label": "EV-1 (Liberty)",
+      "node_id": "n1",
+      "current_soc_pct": 24.0,
+      "target_soc_pct": 80.0,
+      "battery_capacity_kwh": 60.0,
+      "max_charge_power_kw": 50.0,
+      "connector_type": "CCS2",
+      "lat": 31.5245,
+      "lng": 74.341
+    },
+    "all_evs": [
+      {
+        "ev_id": "ev-lahore-1",
+        "label": "EV-1 (Liberty)",
+        "node_id": "n1",
+        "current_soc_pct": 24.0,
+        "target_soc_pct": 80.0,
+        "battery_capacity_kwh": 60.0,
+        "max_charge_power_kw": 50.0,
+        "connector_type": "CCS2",
+        "lat": 31.5245,
+        "lng": 74.341
+      },
+      {
+        "ev_id": "ev-lahore-2",
+        "label": "EV-2 (Central Square)",
+        "node_id": "n5",
+        "current_soc_pct": 30.0,
+        "target_soc_pct": 85.0,
+        "battery_capacity_kwh": 50.0,
+        "max_charge_power_kw": 45.0,
+        "connector_type": "CCS2",
+        "lat": 31.5085,
+        "lng": 74.3485
+      },
+      {
+        "ev_id": "ev-lahore-3",
+        "label": "EV-3 (Model Town Link)",
+        "node_id": "n7",
+        "current_soc_pct": 18.0,
+        "target_soc_pct": 75.0,
+        "battery_capacity_kwh": 65.0,
+        "max_charge_power_kw": 22.0,
+        "connector_type": "Type2",
+        "lat": 31.4795,
+        "lng": 74.3435
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "n1",
+        "x": 120,
+        "y": 120,
+        "label": "Liberty Roundabout (Syn)",
+        "lat": 31.528,
+        "lng": 74.335
+      },
+      {
+        "node_id": "n2",
+        "x": 320,
+        "y": 120,
+        "label": "Main Blvd North (Syn)",
+        "lat": 31.528,
+        "lng": 74.353
+      },
+      {
+        "node_id": "n3",
+        "x": 520,
+        "y": 120,
+        "label": "Canal Crossing (Syn)",
+        "lat": 31.528,
+        "lng": 74.371
+      },
+      {
+        "node_id": "n4",
+        "x": 120,
+        "y": 280,
+        "label": "Hali Road West (Syn)",
+        "lat": 31.5152,
+        "lng": 74.335
+      },
+      {
+        "node_id": "n5",
+        "x": 320,
+        "y": 280,
+        "label": "Central Square (Syn)",
+        "lat": 31.5152,
+        "lng": 74.353
+      },
+      {
+        "node_id": "n6",
+        "x": 520,
+        "y": 280,
+        "label": "Parkway East (Syn)",
+        "lat": 31.5152,
+        "lng": 74.371
+      },
+      {
+        "node_id": "n7",
+        "x": 120,
+        "y": 440,
+        "label": "Model Town Link (Syn)",
+        "lat": 31.5024,
+        "lng": 74.335
+      },
+      {
+        "node_id": "n8",
+        "x": 320,
+        "y": 440,
+        "label": "Ferozepur South (Syn)",
+        "lat": 31.5024,
+        "lng": 74.353
+      },
+      {
+        "node_id": "n9",
+        "x": 520,
+        "y": 440,
+        "label": "Tech Hub South (Syn)",
+        "lat": 31.5024,
+        "lng": 74.371
+      }
+    ],
+    "edges": [
+      {
+        "from_node": "n1",
+        "to_node": "n2",
+        "distance_km": 1.4,
+        "free_flow_time_min": 2.5,
+        "from_lat": 31.528,
+        "from_lng": 74.335,
+        "to_lat": 31.528,
+        "to_lng": 74.353
+      },
+      {
+        "from_node": "n2",
+        "to_node": "n3",
+        "distance_km": 1.6,
+        "free_flow_time_min": 3.0,
+        "from_lat": 31.528,
+        "from_lng": 74.353,
+        "to_lat": 31.528,
+        "to_lng": 74.371
+      },
+      {
+        "from_node": "n1",
+        "to_node": "n4",
+        "distance_km": 1.2,
+        "free_flow_time_min": 2.2,
+        "from_lat": 31.528,
+        "from_lng": 74.335,
+        "to_lat": 31.5152,
+        "to_lng": 74.335
+      },
+      {
+        "from_node": "n2",
+        "to_node": "n5",
+        "distance_km": 1.3,
+        "free_flow_time_min": 2.4,
+        "from_lat": 31.528,
+        "from_lng": 74.353,
+        "to_lat": 31.5152,
+        "to_lng": 74.353
+      },
+      {
+        "from_node": "n3",
+        "to_node": "n6",
+        "distance_km": 1.5,
+        "free_flow_time_min": 2.8,
+        "from_lat": 31.528,
+        "from_lng": 74.371,
+        "to_lat": 31.5152,
+        "to_lng": 74.371
+      },
+      {
+        "from_node": "n4",
+        "to_node": "n5",
+        "distance_km": 1.4,
+        "free_flow_time_min": 2.6,
+        "from_lat": 31.5152,
+        "from_lng": 74.335,
+        "to_lat": 31.5152,
+        "to_lng": 74.353
+      },
+      {
+        "from_node": "n5",
+        "to_node": "n6",
+        "distance_km": 1.5,
+        "free_flow_time_min": 2.7,
+        "from_lat": 31.5152,
+        "from_lng": 74.353,
+        "to_lat": 31.5152,
+        "to_lng": 74.371
+      },
+      {
+        "from_node": "n4",
+        "to_node": "n7",
+        "distance_km": 1.3,
+        "free_flow_time_min": 2.3,
+        "from_lat": 31.5152,
+        "from_lng": 74.335,
+        "to_lat": 31.5024,
+        "to_lng": 74.335
+      },
+      {
+        "from_node": "n5",
+        "to_node": "n8",
+        "distance_km": 1.4,
+        "free_flow_time_min": 2.5,
+        "from_lat": 31.5152,
+        "from_lng": 74.353,
+        "to_lat": 31.5024,
+        "to_lng": 74.353
+      },
+      {
+        "from_node": "n6",
+        "to_node": "n9",
+        "distance_km": 1.6,
+        "free_flow_time_min": 2.9,
+        "from_lat": 31.5152,
+        "from_lng": 74.371,
+        "to_lat": 31.5024,
+        "to_lng": 74.371
+      },
+      {
+        "from_node": "n7",
+        "to_node": "n8",
+        "distance_km": 1.5,
+        "free_flow_time_min": 2.7,
+        "from_lat": 31.5024,
+        "from_lng": 74.335,
+        "to_lat": 31.5024,
+        "to_lng": 74.353
+      },
+      {
+        "from_node": "n8",
+        "to_node": "n9",
+        "distance_km": 1.3,
+        "free_flow_time_min": 2.4,
+        "from_lat": 31.5024,
+        "from_lng": 74.353,
+        "to_lat": 31.5024,
+        "to_lng": 74.371
+      }
+    ],
+    "stations": [
+      {
+        "station_id": "st-liberty",
+        "name": "Liberty Fast Hub (Syn)",
+        "node_id": "n2",
+        "grid_zone_id": "gz-north",
+        "price_pkr_per_kwh": 78.0,
+        "wait_time_min": 4.0,
+        "chargers": [
+          {
+            "charger_id": "chg-lib-1",
+            "connector_type": "CCS2",
+            "max_power_kw": 50.0,
+            "status": "available"
+          },
+          {
+            "charger_id": "chg-lib-2",
+            "connector_type": "Type2",
+            "max_power_kw": 22.0,
+            "status": "available"
+          }
+        ],
+        "lat": 31.5118,
+        "lng": 74.3422
+      },
+      {
+        "station_id": "st-canal",
+        "name": "Canal Plaza Chargers (Syn)",
+        "node_id": "n3",
+        "grid_zone_id": "gz-north",
+        "price_pkr_per_kwh": 65.0,
+        "wait_time_min": 2.0,
+        "chargers": [
+          {
+            "charger_id": "chg-can-1",
+            "connector_type": "CCS2",
+            "max_power_kw": 60.0,
+            "status": "available"
+          }
+        ],
+        "lat": 31.523,
+        "lng": 74.361
+      },
+      {
+        "station_id": "st-hali",
+        "name": "Hali Road Station (Syn)",
+        "node_id": "n4",
+        "grid_zone_id": "gz-south",
+        "price_pkr_per_kwh": 72.0,
+        "wait_time_min": 3.0,
+        "chargers": [
+          {
+            "charger_id": "chg-hal-1",
+            "connector_type": "CCS2",
+            "max_power_kw": 50.0,
+            "status": "available"
+          }
+        ],
+        "lat": 31.515,
+        "lng": 74.335
+      },
+      {
+        "station_id": "st-tech",
+        "name": "Tech Hub South (Syn)",
+        "node_id": "n9",
+        "grid_zone_id": "gz-south",
+        "price_pkr_per_kwh": 62.0,
+        "wait_time_min": 3.0,
+        "chargers": [
+          {
+            "charger_id": "chg-tec-1",
+            "connector_type": "CCS2",
+            "max_power_kw": 50.0,
+            "status": "available"
+          },
+          {
+            "charger_id": "chg-tec-2",
+            "connector_type": "Type2",
+            "max_power_kw": 22.0,
+            "status": "available"
+          }
+        ],
+        "lat": 31.482,
+        "lng": 74.359
+      }
+    ],
+    "grid_zones": [
+      {
+        "grid_zone_id": "gz-north",
+        "capacity_kw": 300.0,
+        "current_load_kw": 210.0,
+        "headroom_kw": 90.0
+      },
+      {
+        "grid_zone_id": "gz-south",
+        "capacity_kw": 250.0,
+        "current_load_kw": 160.0,
+        "headroom_kw": 90.0
+      }
+    ],
+    "mobile_units": [
+      {
+        "unit_id": "mob-gulberg-1",
+        "node_id": "n6",
+        "status": "available",
+        "remaining_energy_kwh": 90.0,
+        "max_power_kw": 40.0,
+        "remaining_service_slots": 2,
+        "price_pkr_per_kwh": 88.0,
+        "lat": 31.519,
+        "lng": 74.352
+      },
+      {
+        "unit_id": "mob-gulberg-2",
+        "node_id": "n8",
+        "status": "busy",
+        "remaining_energy_kwh": 25.0,
+        "max_power_kw": 30.0,
+        "remaining_service_slots": 0,
+        "price_pkr_per_kwh": 92.0,
+        "lat": 31.493,
+        "lng": 74.351
+      }
+    ],
+    "scenario_id": "map-demo-normal-charging-demand"
+  },
+  "route_a": {
+    "label": "Route A (Nearest Station)",
+    "destination_id": "st-hali",
+    "destination_name": "Hali Road Station (Syn)",
+    "path_nodes": [
+      "n1",
+      "n4"
+    ],
+    "distance_km": 1.79,
+    "travel_time_min": 2.68,
+    "wait_time_min": 3.0,
+    "charging_energy_kwh": 33.6,
+    "effective_power_kw": 50.0,
+    "charging_time_min": 40.32,
+    "total_service_time_min": 45.52,
+    "estimated_cost_pkr": 2419.2,
+    "charger_available": true,
+    "grid_feasible": true,
+    "wait_feasible": true,
+    "battery_reachable": true,
+    "is_feasible": true,
+    "status_note": "Feasible",
+    "path_coords": [
+      [
+        31.5244298,
+        74.3408128
+      ],
+      [
+        31.5243997,
+        74.3408168
+      ],
+      [
+        31.5240799,
+        74.3408599
+      ],
+      [
+        31.5237152,
+        74.3409089
+      ],
+      [
+        31.523715,
+        74.340909
+      ],
+      [
+        31.522874,
+        74.341002
+      ],
+      [
+        31.522644,
+        74.341027
+      ],
+      [
+        31.5226444,
+        74.3410269
+      ],
+      [
+        31.5225862,
+        74.3410332
+      ],
+      [
+        31.522586,
+        74.341033
+      ],
+      [
+        31.522564,
+        74.340772
+      ],
+      [
+        31.522527,
+        74.340333
+      ],
+      [
+        31.52247,
+        74.340321
+      ],
+      [
+        31.522418,
+        74.340291
+      ],
+      [
+        31.522377,
+        74.340243
+      ],
+      [
+        31.522349,
+        74.340183
+      ],
+      [
+        31.522337,
+        74.340117
+      ],
+      [
+        31.521772,
+        74.340185
+      ],
+      [
+        31.521512,
+        74.340216
+      ],
+      [
+        31.521286,
+        74.340243
+      ],
+      [
+        31.5212864,
+        74.3402431
+      ],
+      [
+        31.5206426,
+        74.3403148
+      ],
+      [
+        31.5204006,
+        74.3403418
+      ],
+      [
+        31.520401,
+        74.340342
+      ],
+      [
+        31.519235,
+        74.340485
+      ],
+      [
+        31.518412,
+        74.340564
+      ],
+      [
+        31.5184124,
+        74.3405642
+      ],
+      [
+        31.517328,
+        74.3406987
+      ],
+      [
+        31.517328,
+        74.340699
+      ],
+      [
+        31.516985,
+        74.340773
+      ],
+      [
+        31.516828,
+        74.340841
+      ],
+      [
+        31.516618,
+        74.340962
+      ],
+      [
+        31.5166178,
+        74.3409615
+      ],
+      [
+        31.5162422,
+        74.3401294
+      ],
+      [
+        31.516242,
+        74.340129
+      ],
+      [
+        31.516396,
+        74.339923
+      ],
+      [
+        31.516433,
+        74.33949
+      ],
+      [
+        31.51644,
+        74.339408
+      ],
+      [
+        31.51654,
+        74.338805
+      ],
+      [
+        31.516557,
+        74.338705
+      ],
+      [
+        31.516591,
+        74.338575
+      ],
+      [
+        31.516718,
+        74.338095
+      ],
+      [
+        31.516785,
+        74.337961
+      ],
+      [
+        31.516928,
+        74.337677
+      ],
+      [
+        31.5169283,
+        74.3376766
+      ],
+      [
+        31.5169814,
+        74.337571
+      ],
+      [
+        31.516981,
+        74.337571
+      ],
+      [
+        31.517486,
+        74.336567
+      ],
+      [
+        31.517603,
+        74.336224
+      ],
+      [
+        31.517667,
+        74.335852
+      ],
+      [
+        31.517676,
+        74.335795
+      ],
+      [
+        31.517693,
+        74.335197
+      ],
+      [
+        31.517214,
+        74.335315
+      ],
+      [
+        31.51681,
+        74.335302
+      ],
+      [
+        31.51642,
+        74.335284
+      ],
+      [
+        31.51628,
+        74.335241
+      ],
+      [
+        31.5162804,
+        74.3352408
+      ],
+      [
+        31.5154532,
+        74.3352628
+      ]
+    ]
+  },
+  "route_b": {
+    "label": "Route B (SmartEV)",
+    "destination_id": "st-tech",
+    "destination_name": "Tech Hub South (Syn)",
+    "path_nodes": [
+      "n1",
+      "n4",
+      "n5",
+      "n8",
+      "n9"
+    ],
+    "distance_km": 6.97,
+    "travel_time_min": 10.36,
+    "wait_time_min": 3.0,
+    "charging_energy_kwh": 33.6,
+    "effective_power_kw": 50.0,
+    "charging_time_min": 40.32,
+    "total_service_time_min": 53.02,
+    "estimated_cost_pkr": 2083.2,
+    "charger_available": true,
+    "grid_feasible": true,
+    "wait_feasible": true,
+    "battery_reachable": true,
+    "is_feasible": true,
+    "status_note": "Station st-tech offers the lowest price (62.0 PKR per kWh) while meeting user preference and wait time constraints under free flow traffic conditions.",
+    "path_coords": [
+      [
+        31.5244298,
+        74.3408128
+      ],
+      [
+        31.5243997,
+        74.3408168
+      ],
+      [
+        31.5240799,
+        74.3408599
+      ],
+      [
+        31.5237152,
+        74.3409089
+      ],
+      [
+        31.523715,
+        74.340909
+      ],
+      [
+        31.522874,
+        74.341002
+      ],
+      [
+        31.522644,
+        74.341027
+      ],
+      [
+        31.5226444,
+        74.3410269
+      ],
+      [
+        31.5226798,
+        74.3415707
+      ],
+      [
+        31.52268,
+        74.341571
+      ],
+      [
+        31.522682,
+        74.341663
+      ],
+      [
+        31.522682,
+        74.341753
+      ],
+      [
+        31.522672,
+        74.341953
+      ],
+      [
+        31.522653,
+        74.342201
+      ],
+      [
+        31.522618,
+        74.342538
+      ],
+      [
+        31.522539,
+        74.343207
+      ],
+      [
+        31.522465,
+        74.343646
+      ],
+      [
+        31.522353,
+        74.34421
+      ],
+      [
+        31.522102,
+        74.345176
+      ],
+      [
+        31.522035,
+        74.345409
+      ],
+      [
+        31.521826,
+        74.345982
+      ],
+      [
+        31.52164,
+        74.346482
+      ],
+      [
+        31.521633,
+        74.34657
+      ],
+      [
+        31.521645,
+        74.346643
+      ],
+      [
+        31.521663,
+        74.346705
+      ],
+      [
+        31.521701,
+        74.346778
+      ],
+      [
+        31.521743,
+        74.346847
+      ],
+      [
+        31.521743,
+        74.3468468
+      ],
+      [
+        31.521851,
+        74.3469087
+      ],
+      [
+        31.5231173,
+        74.34759
+      ],
+      [
+        31.523117,
+        74.34759
+      ],
+      [
+        31.523319,
+        74.347805
+      ],
+      [
+        31.523334,
+        74.347845
+      ],
+      [
+        31.52333,
+        74.347876
+      ],
+      [
+        31.523304,
+        74.3479
+      ],
+      [
+        31.523273,
+        74.347907
+      ],
+      [
+        31.523266,
+        74.347909
+      ],
+      [
+        31.523201,
+        74.347887
+      ],
+      [
+        31.52263,
+        74.347646
+      ],
+      [
+        31.522579,
+        74.347613
+      ],
+      [
+        31.522226,
+        74.347392
+      ],
+      [
+        31.52204,
+        74.347293
+      ],
+      [
+        31.521591,
+        74.347042
+      ],
+      [
+        31.5215906,
+        74.3470418
+      ],
+      [
+        31.5214584,
+        74.3470876
+      ],
+      [
+        31.521458,
+        74.347088
+      ],
+      [
+        31.521407,
+        74.347123
+      ],
+      [
+        31.521344,
+        74.347183
+      ],
+      [
+        31.521231,
+        74.347465
+      ],
+      [
+        31.521093,
+        74.347909
+      ],
+      [
+        31.52107,
+        74.348013
+      ],
+      [
+        31.521013,
+        74.348291
+      ],
+      [
+        31.520946,
+        74.34873
+      ],
+      [
+        31.520886,
+        74.349253
+      ],
+      [
+        31.520863,
+        74.349577
+      ],
+      [
+        31.520858,
+        74.349892
+      ],
+      [
+        31.520854,
+        74.350135
+      ],
+      [
+        31.52087,
+        74.350507
+      ],
+      [
+        31.5208704,
+        74.3505066
+      ],
+      [
+        31.5209559,
+        74.3511742
+      ],
+      [
+        31.520956,
+        74.351174
+      ],
+      [
+        31.520983,
+        74.351186
+      ],
+      [
+        31.521009,
+        74.351204
+      ],
+      [
+        31.521031,
+        74.351226
+      ],
+      [
+        31.521052,
+        74.351255
+      ],
+      [
+        31.521068,
+        74.351288
+      ],
+      [
+        31.521078,
+        74.351325
+      ],
+      [
+        31.521083,
+        74.351362
+      ],
+      [
+        31.521082,
+        74.351401
+      ],
+      [
+        31.521074,
+        74.351438
+      ],
+      [
+        31.521062,
+        74.35147
+      ],
+      [
+        31.521046,
+        74.3515
+      ],
+      [
+        31.521026,
+        74.351526
+      ],
+      [
+        31.521002,
+        74.351547
+      ],
+      [
+        31.520975,
+        74.351563
+      ],
+      [
+        31.520947,
+        74.351574
+      ],
+      [
+        31.520918,
+        74.351579
+      ],
+      [
+        31.520888,
+        74.351578
+      ],
+      [
+        31.520854,
+        74.35157
+      ],
+      [
+        31.520821,
+        74.351553
+      ],
+      [
+        31.520792,
+        74.351529
+      ],
+      [
+        31.520768,
+        74.351499
+      ],
+      [
+        31.520659,
+        74.351473
+      ],
+      [
+        31.520574,
+        74.351482
+      ],
+      [
+        31.52013,
+        74.351584
+      ],
+      [
+        31.5201301,
+        74.3515838
+      ],
+      [
+        31.51918,
+        74.3518181
+      ],
+      [
+        31.518685,
+        74.3519467
+      ],
+      [
+        31.5186263,
+        74.3534031
+      ],
+      [
+        31.5185857,
+        74.3545355
+      ],
+      [
+        31.518552,
+        74.3551365
+      ],
+      [
+        31.5185478,
+        74.3552114
+      ],
+      [
+        31.5185343,
+        74.3553663
+      ],
+      [
+        31.518534,
+        74.355366
+      ],
+      [
+        31.518116,
+        74.35553
+      ],
+      [
+        31.517585,
+        74.355707
+      ],
+      [
+        31.517009,
+        74.355909
+      ],
+      [
+        31.516664,
+        74.356011
+      ],
+      [
+        31.5165,
+        74.35604
+      ],
+      [
+        31.5165,
+        74.3560397
+      ],
+      [
+        31.516494,
+        74.3562242
+      ],
+      [
+        31.5164581,
+        74.3568784
+      ],
+      [
+        31.5160968,
+        74.3568431
+      ],
+      [
+        31.5160768,
+        74.357234
+      ],
+      [
+        31.5160256,
+        74.3576172
+      ],
+      [
+        31.5151251,
+        74.3575522
+      ],
+      [
+        31.5144065,
+        74.3574901
+      ],
+      [
+        31.5141363,
+        74.3574799
+      ],
+      [
+        31.5141145,
+        74.3579051
+      ],
+      [
+        31.5137283,
+        74.3578851
+      ],
+      [
+        31.5137125,
+        74.3581135
+      ],
+      [
+        31.513707,
+        74.3581975
+      ],
+      [
+        31.513707,
+        74.358198
+      ],
+      [
+        31.513054,
+        74.358148
+      ],
+      [
+        31.512544,
+        74.358114
+      ],
+      [
+        31.511704,
+        74.358046
+      ],
+      [
+        31.511136,
+        74.35801
+      ],
+      [
+        31.510065,
+        74.357928
+      ],
+      [
+        31.508939,
+        74.357836
+      ],
+      [
+        31.508228,
+        74.357785
+      ],
+      [
+        31.50797,
+        74.357766
+      ],
+      [
+        31.507176,
+        74.357708
+      ],
+      [
+        31.5071758,
+        74.3577081
+      ],
+      [
+        31.5070556,
+        74.3576988
+      ],
+      [
+        31.5069811,
+        74.3576928
+      ],
+      [
+        31.5068132,
+        74.3576781
+      ],
+      [
+        31.5055751,
+        74.3575808
+      ],
+      [
+        31.5027544,
+        74.3573357
+      ],
+      [
+        31.502754,
+        74.357336
+      ],
+      [
+        31.502242,
+        74.357307
+      ],
+      [
+        31.502171,
+        74.357296
+      ],
+      [
+        31.5021715,
+        74.3572961
+      ],
+      [
+        31.5021556,
+        74.3572991
+      ],
+      [
+        31.502156,
+        74.357299
+      ],
+      [
+        31.502091,
+        74.357311
+      ],
+      [
+        31.502029,
+        74.357287
+      ],
+      [
+        31.5020289,
+        74.3572868
+      ],
+      [
+        31.5020136,
+        74.3572808
+      ],
+      [
+        31.502014,
+        74.357281
+      ],
+      [
+        31.501875,
+        74.357269
+      ],
+      [
+        31.501754,
+        74.357255
+      ],
+      [
+        31.501507,
+        74.357238
+      ],
+      [
+        31.501253,
+        74.357221
+      ],
+      [
+        31.500625,
+        74.357161
+      ],
+      [
+        31.500489,
+        74.357149
+      ],
+      [
+        31.500234,
+        74.357133
+      ],
+      [
+        31.499882,
+        74.35711
+      ],
+      [
+        31.499789,
+        74.357089
+      ],
+      [
+        31.4997886,
+        74.3570887
+      ],
+      [
+        31.499607,
+        74.3570795
+      ],
+      [
+        31.499607,
+        74.357079
+      ],
+      [
+        31.49902,
+        74.357023
+      ],
+      [
+        31.498978,
+        74.357002
+      ],
+      [
+        31.4989781,
+        74.357002
+      ],
+      [
+        31.4986693,
+        74.356973
+      ],
+      [
+        31.498495,
+        74.3569548
+      ],
+      [
+        31.4982535,
+        74.3569347
+      ],
+      [
+        31.4982158,
+        74.3569353
+      ],
+      [
+        31.4980155,
+        74.3569384
+      ],
+      [
+        31.4977653,
+        74.3569193
+      ],
+      [
+        31.4975319,
+        74.3569015
+      ],
+      [
+        31.4972948,
+        74.3568834
+      ],
+      [
+        31.4970572,
+        74.3568653
+      ],
+      [
+        31.4968085,
+        74.3568463
+      ],
+      [
+        31.4967687,
+        74.3568433
+      ],
+      [
+        31.4965778,
+        74.3568287
+      ],
+      [
+        31.4965447,
+        74.3568262
+      ],
+      [
+        31.4963268,
+        74.3568096
+      ],
+      [
+        31.496231,
+        74.3568023
+      ],
+      [
+        31.4960891,
+        74.3567914
+      ],
+      [
+        31.4958862,
+        74.356776
+      ],
+      [
+        31.495856,
+        74.3567737
+      ],
+      [
+        31.4956395,
+        74.3567572
+      ],
+      [
+        31.4951308,
+        74.3573546
+      ],
+      [
+        31.4950021,
+        74.357542
+      ],
+      [
+        31.4948866,
+        74.3575047
+      ],
+      [
+        31.4946641,
+        74.3574492
+      ],
+      [
+        31.494664,
+        74.357449
+      ],
+      [
+        31.494415,
+        74.357352
+      ],
+      [
+        31.494399,
+        74.357346
+      ],
+      [
+        31.4943986,
+        74.3573463
+      ],
+      [
+        31.4941663,
+        74.3572688
+      ],
+      [
+        31.4939357,
+        74.3571636
+      ],
+      [
+        31.493716,
+        74.3570729
+      ],
+      [
+        31.493716,
+        74.357073
+      ],
+      [
+        31.493112,
+        74.356792
+      ],
+      [
+        31.49256,
+        74.356507
+      ],
+      [
+        31.492361,
+        74.356404
+      ],
+      [
+        31.492253,
+        74.356577
+      ],
+      [
+        31.49223,
+        74.356625
+      ],
+      [
+        31.492205,
+        74.356716
+      ],
+      [
+        31.491348,
+        74.356257
+      ],
+      [
+        31.490612,
+        74.355889
+      ],
+      [
+        31.489212,
+        74.355222
+      ],
+      [
+        31.4892122,
+        74.355222
+      ],
+      [
+        31.4884554,
+        74.3547954
+      ],
+      [
+        31.488455,
+        74.354795
+      ],
+      [
+        31.488067,
+        74.354592
+      ],
+      [
+        31.487876,
+        74.354507
+      ],
+      [
+        31.487774,
+        74.354471
+      ],
+      [
+        31.48767,
+        74.354438
+      ],
+      [
+        31.487608,
+        74.354424
+      ],
+      [
+        31.487527,
+        74.354404
+      ],
+      [
+        31.487467,
+        74.354384
+      ],
+      [
+        31.487379,
+        74.354335
+      ],
+      [
+        31.487289,
+        74.35429
+      ],
+      [
+        31.487209,
+        74.354267
+      ],
+      [
+        31.487138,
+        74.354255
+      ],
+      [
+        31.48702,
+        74.35426
+      ],
+      [
+        31.4870204,
+        74.3542598
+      ],
+      [
+        31.4869724,
+        74.3543745
+      ],
+      [
+        31.4867829,
+        74.3548278
+      ],
+      [
+        31.4866173,
+        74.3552251
+      ],
+      [
+        31.4864527,
+        74.3556505
+      ],
+      [
+        31.4864431,
+        74.3556753
+      ],
+      [
+        31.4862691,
+        74.3561015
+      ],
+      [
+        31.4861003,
+        74.3565264
+      ],
+      [
+        31.4860939,
+        74.3565503
+      ],
+      [
+        31.4855364,
+        74.3565576
+      ],
+      [
+        31.4852712,
+        74.356552
+      ],
+      [
+        31.4848964,
+        74.3565442
+      ],
+      [
+        31.484732,
+        74.356543
+      ],
+      [
+        31.4845009,
+        74.3565412
+      ],
+      [
+        31.4841119,
+        74.3565396
+      ],
+      [
+        31.484112,
+        74.35654
+      ],
+      [
+        31.483773,
+        74.356544
+      ],
+      [
+        31.483756,
+        74.356548
+      ],
+      [
+        31.483749,
+        74.356552
+      ],
+      [
+        31.483743,
+        74.356559
+      ],
+      [
+        31.483735,
+        74.356576
+      ],
+      [
+        31.483723,
+        74.357281
+      ],
+      [
+        31.483722,
+        74.357348
+      ],
+      [
+        31.483726,
+        74.357415
+      ],
+      [
+        31.483731,
+        74.357451
+      ],
+      [
+        31.483743,
+        74.357519
+      ],
+      [
+        31.483761,
+        74.35784
+      ],
+      [
+        31.483754,
+        74.358267
+      ],
+      [
+        31.4837537,
+        74.3582672
+      ],
+      [
+        31.4837453,
+        74.3586115
+      ],
+      [
+        31.4837428,
+        74.3592075
+      ],
+      [
+        31.4825778,
+        74.3592029
+      ]
+    ]
+  },
+  "same_destination": false,
+  "tradeoff_explanation": "Both routes are feasible: Route A (Hali Road Station (Syn)) takes 45.52 min at 2419.2 PKR; Route B (Tech Hub South (Syn)) takes 53.02 min at 2083.2 PKR.",
+  "workflow_result": {
+    "arm": "multi_agent",
+    "status": "success",
+    "disposition": "recommendation",
+    "is_simulated": true,
+    "recommendation": {
+      "option_type": "fixed_station",
+      "station_id": "st-tech",
+      "charger_id": "chg-tec-1",
+      "mobile_unit_id": null,
+      "requested_power_kw": 50.0,
+      "estimated_energy_kwh": 33.6,
+      "rationale": "Station st-tech offers the lowest price (62.0 PKR per kWh) while meeting user preference and wait time constraints under free flow traffic conditions."
+    },
+    "validation": {
+      "is_valid": true,
+      "is_feasible": true,
+      "reason_codes": [
+        "FEASIBLE_FIXED_STATION"
+      ],
+      "messages": [
+        "Fixed-station recommendation satisfies all hard constraints."
+      ]
+    },
+    "error_message": null,
+    "agent_trace": [
+      {
+        "task_index": 0,
+        "agent": "EV Driver Request Analyst",
+        "raw": "{\n  \"request_id\": \"map-req-ev-lahore-1\",\n  \"ev_id\": \"ev-lahore-1\",\n  \"connector_type\": \"CCS2\",\n  \"required_energy_kwh\": 33.6,\n  \"max_charge_power_kw\": 50.0,\n  \"max_travel_time_min\": 30.0,\n  \"max_price_per_kwh\": 100.0,\n  \"allow_mobile_charging\": true\n}"
+      },
+      {
+        "task_index": 1,
+        "agent": "Charging Station Analyst",
+        "raw": "{\n  \"stations\": [\n    {\n      \"station_id\": \"st-liberty\",\n      \"name\": \"Liberty Fast Hub (Syn)\",\n      \"grid_zone_id\": \"gz-north\",\n      \"travel_time_min\": 2.5,\n      \"price_per_kwh\": 78,\n      \"chargers\": [\n        {\n          \"charger_id\": \"chg-lib-1\",\n          \"connector_type\": \"CCS2\",\n          \"max_power_kw\": 50,\n          \"status\": \"available\"\n        },\n        {\n          \"charger_id\": \"chg-lib-2\",\n          \"connector_type\": \"Type2\",\n          \"max_power_kw\": 22,\n          \"status\": \""
+      },
+      {
+        "task_index": 2,
+        "agent": "Grid Capacity Analyst",
+        "raw": "{\n  \"grid_zones\": [\n    {\n      \"grid_zone_id\": \"gz-north\",\n      \"capacity_kw\": 300,\n      \"current_load_kw\": 210,\n      \"headroom_kw\": 90\n    },\n    {\n      \"grid_zone_id\": \"gz-south\",\n      \"capacity_kw\": 250,\n      \"current_load_kw\": 160,\n      \"headroom_kw\": 90\n    }\n  ],\n  \"notes\": \"Inspected all synthetic grid zones for capacity, current load, and remaining headroom.\"\n}"
+      },
+      {
+        "task_index": 3,
+        "agent": "Mobile Charging Coordinator",
+        "raw": "{\n  \"mobile_units\": [\n    {\n      \"unit_id\": \"mob-gulberg-1\",\n      \"status\": \"available\",\n      \"remaining_energy_kwh\": 90.0,\n      \"max_power_kw\": 40.0,\n      \"remaining_service_slots\": 2,\n      \"price_per_kwh\": 88.0,\n      \"travel_time_min\": 7.5\n    },\n    {\n      \"unit_id\": \"mob-gulberg-2\",\n      \"status\": \"busy\",\n      \"remaining_energy_kwh\": 25.0,\n      \"max_power_kw\": 30.0,\n      \"remaining_service_slots\": 0,\n      \"price_per_kwh\": 92.0,\n      \"travel_time_min\": 7.3\n    }\n  ],\n  \"notes\": "
+      },
+      {
+        "task_index": 4,
+        "agent": "Constraint-Aware Charging Scheduler",
+        "raw": "{\"disposition\":\"recommendation\",\"option_type\":\"fixed_station\",\"station_id\":\"st-tech\",\"charger_id\":\"chg-tec-1\",\"mobile_unit_id\":null,\"requested_power_kw\":50.0,\"estimated_energy_kwh\":33.6,\"rationale\":\"Station st-tech offers the lowest price (62.0 PKR per kWh) while meeting user preference and wait time constraints under free flow traffic conditions.\",\"is_simulated\":true}"
+      }
+    ],
+    "total_tokens": 9491
+  }
+}

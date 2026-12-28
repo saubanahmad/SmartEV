@@ -1,0 +1,3 @@
+arm,total_cases,error_count,execution_error_count,validation_failure_count,correct_count,accuracy,feasible_applicable_count,feasible_count,feasibility_rate,expected_defer_count,correct_defer_count,defer_rate,judge_count,hallucination_count,hallucination_rate,mean_judge_score,latency_count,mean_latency_seconds,median_latency_seconds,token_count,mean_total_tokens
+multi_agent,1,0,0,0,1,1.0,1,1,1.0,0,0,,1,0,0.0,5.0,1,24.206913,24.206913,1,7553
+single_agent,1,1,0,1,0,0.0,1,0,0.0,0,0,,1,1,1.0,1.0,1,14.959271,14.959271,1,4117

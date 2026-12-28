@@ -1,0 +1,8 @@
+{
+  "version": "V2",
+  "dataset": "data/evaluation_cases_v2.json",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "cooldown_seconds": 90,
+  "total_cases": 15
+}

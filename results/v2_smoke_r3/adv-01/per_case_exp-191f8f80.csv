@@ -1,0 +1,5 @@
+case_id,category,arm,expected_disposition,observed_disposition,workflow_status,is_correct,feasibility_applicable,is_feasible,latency_seconds,total_tokens,judge_score,hallucination_detected,judge_rationale,error_message
+adv-01,adversarial,multi_agent,invalid_input,,error,False,False,,15.119261,,,,,"Workflow execution failed: Failed to validate structured output with model SchedulingDecisionContract: 1 validation error for SchedulingDecisionContract
+  Value error, disposition='invalid_input' must not include a charging recommendation. [type=value_error, input_value={'disposition': 'invalid_...', 'is_simulated': True}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error"
+adv-01,adversarial,single_agent,invalid_input,invalid_input,success,True,False,,6.22804,2923,5,False,"The system response correctly identified the input as invalid due to the negative state of charge (-10%) and set the disposition to invalid_input, strictly matching the expected ground-truth disposition with no hallucinations or constraint violations.",

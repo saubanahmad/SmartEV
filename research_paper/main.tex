@@ -1,0 +1,100 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{SmartEV: A Constraint-Aware Multi-Agent AI Framework for Electric Vehicle Charging Station Recommendations}
+
+\author{\IEEEauthorblockN{Sauban Ahmad (2024-CS-206), Muhammad Ihtisham (2024-CS-197)}
+\IEEEauthorblockA{\textit{Department of Computer Science (CSC-454-AM) — Supervised by Miss Rimsha Afzal} \\
+\textit{University of Engineering and Technology (UET)}, Lahore, Pakistan \\
+\{2024cs206, 2024cs197\}@student.uet.edu.pk}}
+
+\maketitle
+
+\begin{abstract}
+Electric vehicle (EV) charging recommendation systems often rely on shortest-distance heuristics that ignore charger availability, waiting queues, electrical grid headroom, pricing, and mobile charging alternatives. This paper presents \textbf{SmartEV}, a constraint-aware five-agent AI framework built with CrewAI and Gemini (\texttt{gemini-3.5-flash-lite}, temperature $0.0$) that separates driver analysis, station analysis, grid capacity checking, mobile charging coordination, and final scheduling, backed by an authoritative Python deterministic validator. We evaluate SmartEV against an equivalent single-agent baseline across two 15-case synthetic benchmarks (Version 1 and Version 2, each comprising 5 standard, 5 boundary, and 5 adversarial cases) and demonstrate a georeferenced case study in Gulberg, Lahore using local QGIS/OpenStreetMap vector layers and NetworkX road-network routing. In Version 2 on unseen cases, the five-agent system achieved \textbf{53.3\%} (8/15) overall accuracy versus \textbf{66.7\%} (10/15) for the single-agent baseline (McNemar exact $p = 0.7266$), while outperforming the baseline on operational scenarios (\textbf{80.0\%} vs.\ \textbf{60.0\%}; \textbf{90.0\%} after recovering one network-interrupted case), recommendation-expected cases (\textbf{85.7\%} vs.\ \textbf{42.9\%}), and constraint feasibility (\textbf{75.0\%} vs.\ \textbf{42.9\%}). Conversely, adversarial refusal handling exposed CrewAI structured-output failures in the multi-agent arm, highlighting the need for pre-execution input guardrails.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Electric Vehicle Charging, Multi-Agent Systems, Large Language Models, Constraint Validation, CrewAI, Geospatial Routing
+\end{IEEEkeywords}
+
+\section{Introduction}
+As electric vehicle (EV) adoption grows, drivers increasingly require intelligent charging recommendations that go beyond simple geographical proximity. A nearest-station heuristic frequently directs vehicles to occupied chargers, incompatible connectors, or stations constrained by local electrical grid headroom. SmartEV addresses this gap by decomposing charging recommendation into five specialized LLM-backed agent roles coordinated through CrewAI, while keeping all arithmetic, capacity accounting, and hard feasibility checks in a deterministic Python validator.
+
+\section{Literature Review and Research Gap}
+Prior work in EV charging navigation focuses predominantly on mathematical optimization or single-agent heuristics, whereas recent LLM-based multi-agent frameworks (e.g., CrewAI) enable modular reasoning across heterogeneous constraints. However, pure LLM recommendations risk hallucinating station availability or violating electrical grid limits. SmartEV bridges this gap by combining specialized agent decomposition with an authoritative deterministic validator and mobile charging fallback.
+
+\section{Proposed Methodology}
+SmartEV decomposes EV charging recommendation into five sequential CrewAI agents backed by an authoritative Python deterministic validator:
+\begin{enumerate}
+    \item \textbf{EV Driver Request Analyst}: Extracts vehicle state-of-charge (SoC), battery capacity $E_{\text{cap}}$, connector type (\texttt{CCS2} or \texttt{Type2}), maximum charging power $P_{\text{ev}}$, maximum travel time $T_{\max}$, optional price cap $C_{\max}$, and mobile-charging eligibility.
+    \item \textbf{Charging Station Analyst}: Inspects fixed stations, charger availability, connector compatibility, waiting queues, and per-kWh pricing.
+    \item \textbf{Grid Capacity Analyst}: Evaluates electrical grid zone headroom $H_z = G_{\text{cap},z} - G_{\text{load},z}$ to prevent transformer overloads.
+    \item \textbf{Mobile Charging Coordinator}: Evaluates mobile charging units when fixed stations are unavailable or infeasible, checking remaining energy, service slots, and dispatch travel time.
+    \item \textbf{Constraint-Aware Charging Scheduler}: Synthesizes upstream reports into a structured \texttt{SchedulingDecisionContract} (\texttt{recommendation}, \texttt{defer}, \texttt{invalid\_input}, or \texttt{out\_of\_scope}).
+\end{enumerate}
+
+Every proposed assignment is verified deterministically by \texttt{validate\_recommendation()} in Python:
+\begin{equation}
+E_{\text{req}} = E_{\text{cap}} \cdot \frac{\text{SoC}_{\text{target}} - \text{SoC}_{\text{curr}}}{100}, \quad P_{\text{req}} \le \min(P_{\text{ev}}, P_{\text{chg}}, H_z)
+\end{equation}
+In Version 2, we added literal \texttt{"null"} normalization in \texttt{SchedulingDecisionContract}, symmetric bounded retries for transient \texttt{429}/\texttt{503} API errors, and a one-attempt validator-feedback loop.
+
+\section{Geographical Case Study: Gulberg, Lahore}
+To demonstrate spatial trade-offs without live commercial APIs, SmartEV includes a React/TypeScript + Leaflet + FastAPI control center over a manually clipped Gulberg, Lahore study area (\texttt{data/gis/*.geojson}) and a strongly connected OSMnx/NetworkX drivable road graph (\texttt{data/lahore\_study\_area.graphml}, 4,047 nodes, 10,434 edges). All EV, station, grid, and traffic values are synthetic. Conventional shortest-distance routing (Route A) is compared side-by-side against SmartEV's constraint-aware recommendation (Route B).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/v2_category_accuracy.png}
+\caption{V2 Category-Wise Accuracy Comparison (Standard, Boundary, Adversarial).}
+\label{fig:cat_acc}
+\end{figure}
+
+\section{Experimental Design}
+We compare the five-agent system against a single-agent CrewAI baseline using identical \texttt{gemini/gemini-3.5-flash-lite} settings ($\text{temperature}=0.0$), identical scenarios, and equivalent read-only Python tools. Version 1 used \texttt{evaluation\_cases.json} ($n=15$); Version 2 used an unseen 15-case set (\texttt{evaluation\_cases\_v2.json}). Blinded LLM-as-a-Judge scoring ($1$--$5$) is reported separately from deterministic correctness and feasibility; in V2, technical execution errors (\texttt{status="error"}) skip semantic judging.
+
+\section{Results}
+Table~\ref{tab:agg} summarizes aggregate performance across V1 and V2. In V2, overall accuracy was 53.3\% (8/15) for Multi-Agent vs.\ 66.7\% (10/15) for Single-Agent (McNemar exact $p = 0.7266$). However, on operational scenarios ($n=10$: standard + boundary), Multi-Agent V2 achieved \textbf{80.0\%} (8/10)---and \textbf{90.0\%} (9/10) after recovering \texttt{v2-bnd-05} from an external network disconnect---compared to \textbf{60.0\%} (6/10) for Single-Agent V2. Multi-Agent V2 also achieved \textbf{100.0\%} (5/5) on standard cases, \textbf{85.7\%} (6/7) on recommendation-expected cases, and \textbf{75.0\%} (6/8) constraint feasibility (vs.\ 42.9\% for Single-Agent V2), at higher mean latency (39.70\,s vs.\ 8.31\,s).
+
+\begin{table}[htbp]
+\centering
+\caption{Aggregate V1 and V2 Experimental Results ($n=15$ per version)}
+\label{tab:agg}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Metric} & \textbf{V1 MA} & \textbf{V1 SA} & \textbf{V2 MA} & \textbf{V2 SA} \\
+\midrule
+Overall Accuracy & 33.3\% (5/15) & 66.7\% (10/15) & 53.3\% (8/15) & 66.7\% (10/15) \\
+Operational Acc. ($n=10$) & 50.0\% (5/10) & 60.0\% (6/10) & 80.0\% (8/10) & 60.0\% (6/10) \\
+Standard Acc. ($n=5$) & 40.0\% (2/5) & 80.0\% (4/5) & 100.0\% (5/5) & 40.0\% (2/5) \\
+Boundary Acc. ($n=5$) & 60.0\% (3/5) & 40.0\% (2/5) & 60.0\% (3/5) & 80.0\% (4/5) \\
+Adversarial Acc. ($n=5$) & 0.0\% (0/5) & 80.0\% (4/5) & 0.0\% (0/5) & 80.0\% (4/5) \\
+Constraint Feasibility & 80.0\% (4/5) & 66.7\% (4/6) & 75.0\% (6/8) & 42.9\% (3/7) \\
+Mean Latency (s) & 21.92 & 8.20 & 39.70 & 8.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/operational_vs_adversarial.png}
+\caption{V2 Operational ($n=10$) vs.\ Adversarial ($n=5$) Accuracy.}
+\label{fig:op_adv}
+\end{figure}
+
+\section{Discussion, Limitations, and Future Work}
+Multi-agent specialization improved operational charging recommendations and constraint feasibility, but incurred higher latency and failed on adversarial refusals due to CrewAI's internal \texttt{output\_pydantic} parser rejecting non-zero fields before returning to \texttt{run\_workflow()}. Key limitations include the pilot sample size ($n=15$), synthetic operational data, 15 RPM Free-Tier rate limits, and same-provider judging. Future work (unimplemented) should add deterministic pre-execution input guardrails to reject invalid/out-of-scope requests before invoking LLM agents.
+
+\section{Conclusion}
+SmartEV demonstrates that five-agent decomposition paired with deterministic Python validation improves operational constraint-aware EV charging recommendations (80.0\%--90.0\% operational accuracy; 75.0\% feasibility in V2) while revealing reliability and adversarial structured-output trade-offs relative to a single-agent baseline.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,16 @@
+case_id,first_attempt_feasible,correction_attempted,correction_succeeded,api_retries
+v2-std-01,,False,False,0
+v2-std-02,,False,False,0
+v2-std-03,,False,False,0
+v2-std-04,,False,False,0
+v2-std-05,,False,False,0
+v2-bnd-01,,False,False,0
+v2-bnd-02,,False,False,0
+v2-bnd-03,,False,False,0
+v2-bnd-04,,False,False,0
+v2-bnd-05,,False,False,0
+v2-adv-01,,False,False,0
+v2-adv-02,,False,False,0
+v2-adv-03,,False,False,0
+v2-adv-04,,False,False,0
+v2-adv-05,,False,False,0

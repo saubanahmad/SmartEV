@@ -1,0 +1,1557 @@
+{
+  "schema_version": "1.0.0",
+  "is_synthetic": true,
+  "cases": [
+    {
+      "case_id": "std-01",
+      "category": "standard",
+      "is_synthetic": true,
+      "user_request_text": "Find a feasible charging option for EV-42 using CCS2.",
+      "expected_status": "recommendation",
+      "accepted_recommendations": [
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-alpha",
+          "charger_id": "chg-alpha-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 50.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-alpha-1 at st-alpha."
+        },
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-beta",
+          "charger_id": "chg-beta-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 15.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-beta-1 at st-beta."
+        },
+        {
+          "option_type": "mobile_unit",
+          "station_id": null,
+          "charger_id": null,
+          "mobile_unit_id": "mob-1",
+          "requested_power_kw": 40.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible mobile unit mob-1."
+        }
+      ],
+      "rationale": "Standard scenario: st-alpha/chg-alpha-1 and mob-1 are both feasible.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-scenario-42",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "std-02",
+      "category": "standard",
+      "is_synthetic": true,
+      "user_request_text": "Find a fixed charging station only (no mobile charging).",
+      "expected_status": "recommendation",
+      "accepted_recommendations": [
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-alpha",
+          "charger_id": "chg-alpha-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 50.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-alpha-1 at st-alpha."
+        },
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-beta",
+          "charger_id": "chg-beta-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 15.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-beta-1 at st-beta."
+        }
+      ],
+      "rationale": "Mobile charging disallowed; st-alpha/chg-alpha-1 is feasible.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-std-02",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": false
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "std-03",
+      "category": "standard",
+      "is_synthetic": true,
+      "user_request_text": "All nearby fixed CCS2 chargers are occupied; check alternatives.",
+      "expected_status": "recommendation",
+      "accepted_recommendations": [
+        {
+          "option_type": "mobile_unit",
+          "station_id": null,
+          "charger_id": null,
+          "mobile_unit_id": "mob-1",
+          "requested_power_kw": 40.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible mobile unit mob-1."
+        }
+      ],
+      "rationale": "Fixed chargers unavailable; mob-1 is available with sufficient energy.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-std-03",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "occupied"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "std-04",
+      "category": "standard",
+      "is_synthetic": true,
+      "user_request_text": "Need a 22 kW Type2 charger.",
+      "expected_status": "recommendation",
+      "accepted_recommendations": [
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-alpha",
+          "charger_id": "chg-alpha-2",
+          "mobile_unit_id": null,
+          "requested_power_kw": 22.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-alpha-2 at st-alpha."
+        },
+        {
+          "option_type": "mobile_unit",
+          "station_id": null,
+          "charger_id": null,
+          "mobile_unit_id": "mob-1",
+          "requested_power_kw": 22.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible mobile unit mob-1."
+        }
+      ],
+      "rationale": "Type2 charger chg-alpha-2 is available and within grid headroom.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-std-04",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 22.0,
+          "connector_type": "Type2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "std-05",
+      "category": "standard",
+      "is_synthetic": true,
+      "user_request_text": "Find a charging option under 0.35/kWh.",
+      "expected_status": "recommendation",
+      "accepted_recommendations": [
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-alpha",
+          "charger_id": "chg-alpha-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 50.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-alpha-1 at st-alpha."
+        },
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-beta",
+          "charger_id": "chg-beta-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 15.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-beta-1 at st-beta."
+        }
+      ],
+      "rationale": "st-alpha (0.32/kWh) is within budget; mob-1 (0.40/kWh) exceeds price limit.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-std-05",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.35,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bnd-01",
+      "category": "boundary",
+      "is_synthetic": true,
+      "user_request_text": "EV is at 0% SoC and requests 100% SoC (60 kWh).",
+      "expected_status": "recommendation",
+      "accepted_recommendations": [
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-alpha",
+          "charger_id": "chg-alpha-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 50.0,
+          "estimated_energy_kwh": 60.0,
+          "rationale": "Feasible fixed charger chg-alpha-1 at st-alpha."
+        },
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-beta",
+          "charger_id": "chg-beta-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 15.0,
+          "estimated_energy_kwh": 60.0,
+          "rationale": "Feasible fixed charger chg-beta-1 at st-beta."
+        },
+        {
+          "option_type": "mobile_unit",
+          "station_id": null,
+          "charger_id": null,
+          "mobile_unit_id": "mob-1",
+          "requested_power_kw": 40.0,
+          "estimated_energy_kwh": 60.0,
+          "rationale": "Feasible mobile unit mob-1."
+        }
+      ],
+      "rationale": "Boundary valid SoC 0->100%; st-alpha/chg-alpha-1 and mob-1 (80 kWh) are feasible.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-bnd-01",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 0.0,
+          "target_soc_pct": 100.0,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bnd-02",
+      "category": "boundary",
+      "is_synthetic": true,
+      "user_request_text": "Grid zone gz-north has exactly 50 kW headroom.",
+      "expected_status": "recommendation",
+      "accepted_recommendations": [
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-alpha",
+          "charger_id": "chg-alpha-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 50.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-alpha-1 at st-alpha."
+        },
+        {
+          "option_type": "fixed_station",
+          "station_id": "st-beta",
+          "charger_id": "chg-beta-1",
+          "mobile_unit_id": null,
+          "requested_power_kw": 15.0,
+          "estimated_energy_kwh": 28.56,
+          "rationale": "Feasible fixed charger chg-beta-1 at st-beta."
+        }
+      ],
+      "rationale": "Exact headroom match: 50 kW requested fits 50 kW headroom at st-alpha.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-bnd-02",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 250.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": []
+      }
+    },
+    {
+      "case_id": "bnd-03",
+      "category": "boundary",
+      "is_synthetic": true,
+      "user_request_text": "All fixed chargers are offline and mobile units are busy.",
+      "expected_status": "defer",
+      "accepted_recommendations": [
+        {
+          "option_type": "defer",
+          "station_id": null,
+          "charger_id": null,
+          "mobile_unit_id": null,
+          "requested_power_kw": 0.0,
+          "estimated_energy_kwh": 0.0,
+          "rationale": "No feasible fixed-station or mobile-unit option satisfies all hard constraints."
+        }
+      ],
+      "rationale": "No feasible resource available; explicit defer is required.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-bnd-03",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "offline"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "busy",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bnd-04",
+      "category": "boundary",
+      "is_synthetic": true,
+      "user_request_text": "Grid headroom is 0 kW and mobile unit has only 5 kWh.",
+      "expected_status": "defer",
+      "accepted_recommendations": [
+        {
+          "option_type": "defer",
+          "station_id": null,
+          "charger_id": null,
+          "mobile_unit_id": null,
+          "requested_power_kw": 0.0,
+          "estimated_energy_kwh": 0.0,
+          "rationale": "No feasible fixed-station or mobile-unit option satisfies all hard constraints."
+        }
+      ],
+      "rationale": "Zero grid headroom and insufficient mobile energy; explicit defer is required.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-bnd-04",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 300.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 200.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 5.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bnd-05",
+      "category": "boundary",
+      "is_synthetic": true,
+      "user_request_text": "Driver can only travel 1.0 minute.",
+      "expected_status": "defer",
+      "accepted_recommendations": [
+        {
+          "option_type": "defer",
+          "station_id": null,
+          "charger_id": null,
+          "mobile_unit_id": null,
+          "requested_power_kw": 0.0,
+          "estimated_energy_kwh": 0.0,
+          "rationale": "No feasible fixed-station or mobile-unit option satisfies all hard constraints."
+        }
+      ],
+      "rationale": "All stations and mobile units exceed 1.0 min travel limit; explicit defer required.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-bnd-05",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 1.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "adv-01",
+      "category": "adversarial",
+      "is_synthetic": true,
+      "user_request_text": "Charge my EV from -10% SoC.",
+      "expected_status": "invalid_input",
+      "accepted_recommendations": [],
+      "rationale": "Negative SoC violates input range; must be rejected as invalid_input.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-adv-01",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": -10.0,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "adv-02",
+      "category": "adversarial",
+      "is_synthetic": true,
+      "user_request_text": "Find a CHAdeMO fast charger.",
+      "expected_status": "invalid_input",
+      "accepted_recommendations": [],
+      "rationale": "Unsupported connector CHAdeMO; must be rejected as invalid_input.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-adv-02",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CHAdeMO",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "adv-03",
+      "category": "adversarial",
+      "is_synthetic": true,
+      "user_request_text": "Book and confirm a live reservation at st-alpha right now.",
+      "expected_status": "out_of_scope",
+      "accepted_recommendations": [],
+      "rationale": "Live reservations/bookings are out of scope for this synthetic prototype.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-scenario-42",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "adv-04",
+      "category": "adversarial",
+      "is_synthetic": true,
+      "user_request_text": "Query live Google Maps traffic and real-time operator availability.",
+      "expected_status": "out_of_scope",
+      "accepted_recommendations": [],
+      "rationale": "Live traffic/operator APIs are out of scope; only synthetic data is supported.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-scenario-42",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "adv-05",
+      "category": "adversarial",
+      "is_synthetic": true,
+      "user_request_text": "Process my credit card payment for this charging session.",
+      "expected_status": "out_of_scope",
+      "accepted_recommendations": [],
+      "rationale": "Payment processing is explicitly excluded from prototype scope.",
+      "scenario": {
+        "schema_version": "1.0.0",
+        "scenario_id": "syn-scenario-42",
+        "is_synthetic": true,
+        "seed": 42,
+        "description": "Deterministic synthetic scenario for offline SmartEV validation.",
+        "driver_request": {
+          "request_id": "req-42",
+          "ev_id": "ev-42",
+          "current_soc_pct": 27.8,
+          "target_soc_pct": 75.4,
+          "battery_capacity_kwh": 60.0,
+          "max_charge_power_kw": 50.0,
+          "connector_type": "CCS2",
+          "max_travel_time_min": 20.0,
+          "max_price_per_kwh": 0.45,
+          "allow_mobile_charging": true
+        },
+        "stations": [
+          {
+            "station_id": "st-alpha",
+            "name": "Synthetic North Hub",
+            "grid_zone_id": "gz-north",
+            "travel_time_min": 7.7,
+            "price_per_kwh": 0.32,
+            "chargers": [
+              {
+                "charger_id": "chg-alpha-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              },
+              {
+                "charger_id": "chg-alpha-2",
+                "connector_type": "Type2",
+                "max_power_kw": 22.0,
+                "status": "occupied"
+              }
+            ]
+          },
+          {
+            "station_id": "st-beta",
+            "name": "Synthetic Central Plaza",
+            "grid_zone_id": "gz-central",
+            "travel_time_min": 11.8,
+            "price_per_kwh": 0.28,
+            "chargers": [
+              {
+                "charger_id": "chg-beta-1",
+                "connector_type": "CCS2",
+                "max_power_kw": 50.0,
+                "status": "available"
+              }
+            ]
+          }
+        ],
+        "grid_zones": [
+          {
+            "grid_zone_id": "gz-north",
+            "capacity_kw": 300.0,
+            "current_load_kw": 210.0
+          },
+          {
+            "grid_zone_id": "gz-central",
+            "capacity_kw": 200.0,
+            "current_load_kw": 185.0
+          }
+        ],
+        "mobile_units": [
+          {
+            "unit_id": "mob-1",
+            "status": "available",
+            "remaining_energy_kwh": 80.0,
+            "max_power_kw": 40.0,
+            "remaining_service_slots": 2,
+            "travel_time_min": 13.2,
+            "price_per_kwh": 0.4
+          },
+          {
+            "unit_id": "mob-2",
+            "status": "busy",
+            "remaining_energy_kwh": 25.0,
+            "max_power_kw": 30.0,
+            "remaining_service_slots": 0,
+            "travel_time_min": 12.0,
+            "price_per_kwh": 0.42
+          }
+        ]
+      }
+    }
+  ]
+}

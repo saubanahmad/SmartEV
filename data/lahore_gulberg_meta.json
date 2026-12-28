@@ -1,0 +1,10 @@
+{
+  "source": "OpenStreetMap via OSMnx",
+  "download_date_utc": "2026-12-28T15:32:39.393003+00:00",
+  "study_area": "Gulberg, Lahore, Pakistan (Main Boulevard, Liberty Market, MM Alam Road, Canal Road)",
+  "center_lat": 31.515,
+  "center_lng": 74.351,
+  "radius_meters": 1800,
+  "node_count": 1936,
+  "edge_count": 4828
+}
